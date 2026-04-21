@@ -4,605 +4,257 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Merkavian — Neural Intelligence on the Blockchain</title>
-<meta name="description" content="Merkavian builds cryptographically verified AI infrastructure. Trustless model training through zero-knowledge proofs and decentralized federated learning.">
+<meta name="description" content="Merkavian builds cryptographically verified AI infrastructure at UC Berkeley. Trustless model training through zero-knowledge proofs and decentralized federated learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#080808;
-  --bg2:#0e0e0e;
-  --bg3:#141414;
-  --border:#1e1e1e;
-  --border2:#2a2a2a;
-  --text:#f0f0f0;
-  --text2:#888;
-  --text3:#555;
-  --accent:#4af0c4;
-  --accent2:#1a6b54;
-  --blue:#3d8ef5;
-  --red:#f04a4a;
+  --bg:#080808;--bg2:#0e0e0e;--bg3:#141414;
+  --border:#1e1e1e;--border2:#2a2a2a;
+  --text:#f0f0f0;--text2:#888;--text3:#444;
+  --accent:#4af0c4;--accent2:#1a6b54;
+  --blue:#3d8ef5;--purple:#8b5cf6;
 }
 html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  font-weight:300;
-  line-height:1.7;
-  min-height:100vh;
-  overflow-x:hidden;
-}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;min-height:100vh;overflow-x:hidden}
 
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1.25rem 2.5rem;
-  border-bottom:1px solid transparent;
-  transition:all 0.3s;
-  backdrop-filter:blur(0px);
-}
-nav.scrolled{
-  border-bottom:1px solid var(--border);
-  backdrop-filter:blur(20px);
-  background:rgba(8,8,8,0.85);
-}
-.nav-logo{
-  font-family:'Syne',sans-serif;
-  font-weight:700;
-  font-size:1.1rem;
-  letter-spacing:0.05em;
-  color:var(--text);
-  text-decoration:none;
-}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;transition:all 0.3s}
+nav.scrolled{border-bottom:1px solid var(--border);backdrop-filter:blur(20px);background:rgba(8,8,8,0.9)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.05em;color:var(--text);text-decoration:none}
 .nav-logo span{color:var(--accent)}
 .nav-links{display:flex;gap:2rem;align-items:center}
-.nav-links a{
-  color:var(--text2);
-  text-decoration:none;
-  font-size:0.875rem;
-  letter-spacing:0.02em;
-  transition:color 0.2s;
-}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.875rem;letter-spacing:0.02em;transition:color 0.2s;cursor:pointer}
 .nav-links a:hover{color:var(--text)}
-.nav-links .btn-nav{
-  color:var(--accent);
-  border:1px solid var(--accent2);
-  padding:0.4rem 1rem;
-  border-radius:4px;
-  font-size:0.8rem;
-  letter-spacing:0.05em;
-  transition:all 0.2s;
-}
-.nav-links .btn-nav:hover{background:rgba(74,240,196,0.08);color:var(--accent)}
+.nav-links .btn-nav{color:var(--accent);border:1px solid var(--accent2);padding:0.4rem 1rem;border-radius:4px;font-size:0.8rem;letter-spacing:0.05em;transition:all 0.2s}
+.nav-links .btn-nav:hover{background:rgba(74,240,196,0.08)}
 
-/* PAGE SECTIONS */
 section{display:none}
 section.active{display:block}
 
-/* HERO */
-.hero{
-  min-height:100vh;
-  display:flex;flex-direction:column;justify-content:center;
-  padding:8rem 2.5rem 4rem;
-  max-width:1100px;margin:0 auto;
-  position:relative;
-}
-.hero-eyebrow{
-  display:flex;align-items:center;gap:0.75rem;
-  font-family:'DM Mono',monospace;
-  font-size:0.7rem;
-  letter-spacing:0.15em;
-  color:var(--accent);
-  text-transform:uppercase;
-  margin-bottom:2rem;
-}
-.hero-eyebrow::before{
-  content:'';display:block;
-  width:2rem;height:1px;background:var(--accent);
-  opacity:0.5;
-}
-.hero h1{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(3rem,7vw,6rem);
-  font-weight:800;
-  line-height:1.0;
-  letter-spacing:-0.03em;
-  margin-bottom:2rem;
-}
-.hero h1 em{
-  font-style:normal;
-  color:transparent;
-  -webkit-text-stroke:1px rgba(74,240,196,0.4);
-}
-.hero-sub{
-  max-width:540px;
-  font-size:1.05rem;
-  color:var(--text2);
-  line-height:1.8;
-  margin-bottom:3rem;
-}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2.5rem 4rem;max-width:1100px;margin:0 auto;position:relative}
+.hero-grid{position:absolute;right:0;top:0;bottom:0;width:45%;opacity:0.03;background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;mask-image:linear-gradient(to left,rgba(0,0,0,0.8),transparent)}
+.hero-eyebrow{display:flex;align-items:center;gap:0.75rem;font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:2rem}
+.hero-eyebrow::before{content:'';display:block;width:2rem;height:1px;background:var(--accent);opacity:0.5}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight:800;line-height:1.0;letter-spacing:-0.03em;margin-bottom:2rem}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(74,240,196,0.4)}
+.hero-sub{max-width:540px;font-size:1.05rem;color:var(--text2);line-height:1.8;margin-bottom:3rem}
 .hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-.btn-primary{
-  background:var(--accent);
-  color:#000;
-  padding:0.75rem 1.75rem;
-  border-radius:4px;
-  font-size:0.875rem;
-  font-weight:500;
-  letter-spacing:0.03em;
-  cursor:pointer;
-  border:none;
-  transition:all 0.2s;
-  text-decoration:none;
-  display:inline-block;
-}
+.btn-primary{background:var(--accent);color:#000;padding:0.75rem 1.75rem;border-radius:4px;font-size:0.875rem;font-weight:500;letter-spacing:0.03em;cursor:pointer;border:none;transition:all 0.2s;text-decoration:none;display:inline-block}
 .btn-primary:hover{background:#3dd4ac;transform:translateY(-1px)}
-.btn-secondary{
-  color:var(--text2);
-  padding:0.75rem 1.75rem;
-  border-radius:4px;
-  font-size:0.875rem;
-  letter-spacing:0.03em;
-  cursor:pointer;
-  border:1px solid var(--border2);
-  background:transparent;
-  transition:all 0.2s;
-  text-decoration:none;
-  display:inline-block;
-}
+.btn-secondary{color:var(--text2);padding:0.75rem 1.75rem;border-radius:4px;font-size:0.875rem;letter-spacing:0.03em;cursor:pointer;border:1px solid var(--border2);background:transparent;transition:all 0.2s;text-decoration:none;display:inline-block}
 .btn-secondary:hover{border-color:var(--text3);color:var(--text)}
 
-/* GRID DECORATION */
-.hero-grid{
-  position:absolute;right:0;top:0;bottom:0;width:45%;
-  opacity:0.04;
-  background-image:
-    linear-gradient(var(--text) 1px, transparent 1px),
-    linear-gradient(90deg, var(--text) 1px, transparent 1px);
-  background-size:40px 40px;
-  pointer-events:none;
-  mask-image:linear-gradient(to left, rgba(0,0,0,0.8), transparent);
-}
-
-/* STATS BAR */
-.stats-bar{
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  max-width:1100px;margin:0 auto;
-}
-.stat-item{
-  flex:1;
-  padding:2rem 2.5rem;
-  border-right:1px solid var(--border);
-}
+.stats-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;max-width:1100px;margin:0 auto}
+.stat-item{flex:1;padding:2rem 2.5rem;border-right:1px solid var(--border)}
 .stat-item:last-child{border-right:none}
-.stat-num{
-  font-family:'Syne',sans-serif;
-  font-size:2rem;
-  font-weight:700;
-  color:var(--text);
-  display:block;
-  margin-bottom:0.25rem;
-}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;color:var(--text);display:block;margin-bottom:0.25rem}
 .stat-num span{color:var(--accent)}
-.stat-label{
-  font-family:'DM Mono',monospace;
-  font-size:0.65rem;
-  letter-spacing:0.12em;
-  color:var(--text3);
-  text-transform:uppercase;
-}
+.stat-label{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;color:var(--text3);text-transform:uppercase}
 
-/* SECTION STYLES */
 .section-wrap{max-width:1100px;margin:0 auto;padding:6rem 2.5rem}
-.section-tag{
-  font-family:'DM Mono',monospace;
-  font-size:0.65rem;
-  letter-spacing:0.15em;
-  color:var(--accent);
-  text-transform:uppercase;
-  margin-bottom:1.5rem;
-  display:flex;align-items:center;gap:0.5rem;
-}
-.section-tag::before{content:'//  '}
-.section-h2{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(2rem,4vw,3rem);
-  font-weight:700;
-  letter-spacing:-0.02em;
-  line-height:1.1;
-  margin-bottom:1.5rem;
-}
-.section-sub{
-  color:var(--text2);
-  font-size:1rem;
-  max-width:520px;
-  line-height:1.8;
-}
+.section-tag{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem}
+.section-tag::before{content:'// '}
+.section-h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin-bottom:1.5rem}
+.section-sub{color:var(--text2);font-size:1rem;max-width:520px;line-height:1.8}
 
-/* PRODUCTS */
-.products-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:1px;
-  border:1px solid var(--border);
-  margin-top:4rem;
-}
-.product-card{
-  background:var(--bg2);
-  padding:3rem;
-  cursor:pointer;
-  transition:background 0.2s;
-  position:relative;
-  overflow:hidden;
-}
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--border);margin-top:4rem}
+.product-card{background:var(--bg2);padding:3rem;cursor:pointer;transition:background 0.2s;position:relative;overflow:hidden}
 .product-card:hover{background:var(--bg3)}
-.product-card::before{
-  content:'';
-  position:absolute;
-  top:0;left:0;right:0;
-  height:2px;
-  background:linear-gradient(90deg,var(--accent),transparent);
-  opacity:0;
-  transition:opacity 0.3s;
-}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:opacity 0.3s}
 .product-card:hover::before{opacity:1}
-.product-tag{
-  font-family:'DM Mono',monospace;
-  font-size:0.6rem;
-  letter-spacing:0.15em;
-  color:var(--accent);
-  text-transform:uppercase;
-  margin-bottom:1.5rem;
-  opacity:0.7;
-}
-.product-card h3{
-  font-family:'Syne',sans-serif;
-  font-size:1.5rem;
-  font-weight:700;
-  margin-bottom:1rem;
-}
-.product-card p{
-  color:var(--text2);
-  font-size:0.9rem;
-  line-height:1.8;
-  margin-bottom:2rem;
-}
-.product-link{
-  font-family:'DM Mono',monospace;
-  font-size:0.75rem;
-  letter-spacing:0.1em;
-  color:var(--accent);
-  text-decoration:none;
-  display:flex;align-items:center;gap:0.5rem;
-  transition:gap 0.2s;
-}
+.product-tag{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem;opacity:0.7}
+.product-card h3{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem}
+.product-card p{color:var(--text2);font-size:0.9rem;line-height:1.8;margin-bottom:2rem}
+.product-link{font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:0.5rem;transition:gap 0.2s}
 .product-link:hover{gap:0.75rem}
+.tag{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;color:var(--text3);border:1px solid var(--border);padding:0.2rem 0.5rem;border-radius:2px}
 .product-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
-.tag{
-  font-family:'DM Mono',monospace;
-  font-size:0.6rem;
-  letter-spacing:0.08em;
-  color:var(--text3);
-  border:1px solid var(--border);
-  padding:0.2rem 0.5rem;
-  border-radius:2px;
-}
 
-/* TECH SECTION */
-.tech-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:1px;
-  border:1px solid var(--border);
-  margin-top:4rem;
-}
-.tech-item{
-  background:var(--bg2);
-  padding:2.5rem;
-}
-.tech-icon{
-  width:36px;height:36px;
-  border:1px solid var(--border2);
-  border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:1.5rem;
-  font-size:1rem;
-}
-.tech-item h4{
-  font-family:'Syne',sans-serif;
-  font-size:1rem;
-  font-weight:600;
-  margin-bottom:0.75rem;
-}
-.tech-item p{
-  color:var(--text2);
-  font-size:0.85rem;
-  line-height:1.7;
-}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border);margin-top:4rem}
+.tech-item{background:var(--bg2);padding:2.5rem}
+.tech-icon{width:36px;height:36px;border:1px solid var(--border2);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:1rem}
+.tech-item h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;margin-bottom:0.75rem}
+.tech-item p{color:var(--text2);font-size:0.85rem;line-height:1.7}
 
-/* ABOUT PAGE */
-.about-split{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6rem;
-  align-items:start;
-  margin-top:4rem;
-}
-.about-text p{
-  color:var(--text2);
-  font-size:0.95rem;
-  line-height:1.9;
-  margin-bottom:1.5rem;
-}
-.about-text p strong{color:var(--text);font-weight:500}
-.about-sidebar{}
-.founder-card{
-  border:1px solid var(--border);
-  padding:2rem;
-  background:var(--bg2);
-  margin-bottom:1.5rem;
-}
-.founder-name{
-  font-family:'Syne',sans-serif;
-  font-size:1.1rem;
-  font-weight:600;
-  margin-bottom:0.25rem;
-}
-.founder-role{
-  font-family:'DM Mono',monospace;
-  font-size:0.65rem;
-  letter-spacing:0.1em;
-  color:var(--accent);
-  text-transform:uppercase;
-  margin-bottom:1rem;
-}
-.founder-bio{color:var(--text2);font-size:0.85rem;line-height:1.7}
-.info-row{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:1rem 0;
-  border-bottom:1px solid var(--border);
-  font-size:0.85rem;
-}
-.info-row:last-child{border-bottom:none}
-.info-label{color:var(--text3);font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.08em}
-.info-val{color:var(--text)}
+/* ARCHITECTURE DIAGRAMS */
+.arch-wrap{margin-top:3rem}
+.arch-layer{border:1px solid var(--border);background:var(--bg2);padding:1.5rem 1.5rem 1rem;margin-bottom:2px;position:relative}
+.arch-layer-label{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+.layer-chain .arch-layer-label{color:var(--accent)}
+.layer-offchain .arch-layer-label{color:var(--blue)}
+.layer-ml .arch-layer-label{color:var(--purple)}
+.layer-chain{border-color:#1a3a2a}
+.layer-offchain{border-color:#1a2a3a}
+.layer-ml{border-color:#2a1a3a}
+.arch-nodes{display:flex;gap:1rem;flex-wrap:wrap}
+.arch-node{flex:1;min-width:160px;border:1px solid var(--border2);padding:1rem 1.25rem;background:var(--bg3);border-radius:3px}
+.arch-node.node-primary{border-color:var(--border2)}
+.node-chain.arch-node{border-left:2px solid var(--accent2)}
+.node-offchain.arch-node{border-left:2px solid #1a4a7a}
+.node-ml.arch-node{border-left:2px solid #4a1a7a}
+.node-name{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--text);margin-bottom:0.3rem;font-weight:500}
+.node-desc{font-size:0.75rem;color:var(--text3);line-height:1.5}
+.arch-connector{text-align:center;padding:0.4rem 0;font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--text3);letter-spacing:0.05em;border-left:1px dashed var(--border);border-right:1px dashed var(--border);background:var(--bg)}
 
-/* PRODUCT DETAIL PAGE */
-.product-hero{
-  padding:10rem 2.5rem 5rem;
-  max-width:1100px;margin:0 auto;
-  border-bottom:1px solid var(--border);
-}
-.product-hero h1{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(2.5rem,6vw,5rem);
-  font-weight:800;
-  letter-spacing:-0.03em;
-  line-height:1.0;
-  margin-bottom:1.5rem;
-}
-.product-hero p{
-  color:var(--text2);
-  font-size:1.05rem;
-  max-width:560px;
-  line-height:1.8;
-}
-.product-detail{
-  max-width:1100px;margin:0 auto;
-  display:grid;grid-template-columns:1fr 380px;
-  gap:4rem;
-  padding:4rem 2.5rem;
-}
-.detail-main h2{
-  font-family:'Syne',sans-serif;
-  font-size:1.5rem;font-weight:600;
-  margin-bottom:1rem;margin-top:3rem;
-}
+/* SIGNAL STACK */
+.signal-stack{margin-top:3rem}
+.signal-layer{display:flex;align-items:stretch;border:1px solid var(--border);margin-bottom:2px;background:var(--bg2)}
+.signal-layer:hover{background:var(--bg3)}
+.signal-num{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--accent);padding:1rem 1.25rem;border-right:1px solid var(--border);display:flex;align-items:center;min-width:50px;justify-content:center;opacity:0.7}
+.signal-content{flex:1;padding:0.875rem 1.25rem}
+.signal-name{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--text);margin-bottom:0.2rem;font-weight:500}
+.signal-detail{font-size:0.78rem;color:var(--text3)}
+.signal-output{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--accent);padding:0.875rem 1.25rem;border-left:1px solid var(--border);display:flex;align-items:center;text-align:right;min-width:160px;opacity:0.8}
+.signal-arrow{text-align:center;padding:3px 0;font-size:0.75rem;color:var(--text3)}
+.signal-execute{border:1px solid var(--accent2);background:rgba(74,240,196,0.04);padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;margin-top:4px}
+.execute-label{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.08em}
+.execute-detail{font-size:0.8rem;color:var(--text3)}
+
+/* EVOLUTION ENGINE */
+.evo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;border:1px solid var(--border);margin-top:3rem;align-items:stretch}
+.evo-node{background:var(--bg2);padding:1.5rem 1rem;text-align:center;position:relative}
+.evo-node:not(:last-child)::after{content:'→';position:absolute;right:-8px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:0.8rem;z-index:1;background:var(--bg);padding:0 2px}
+.evo-icon{font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--accent);margin-bottom:0.75rem;opacity:0.7}
+.evo-title{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;margin-bottom:0.5rem}
+.evo-detail{font-size:0.75rem;color:var(--text3);line-height:1.5}
+.evo-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.08em;color:var(--accent);border:1px solid var(--accent2);padding:0.15rem 0.4rem;border-radius:2px;margin-top:0.5rem}
+
+/* RL LOOP */
+.rl-flow{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--border);margin-top:2rem}
+.rl-node{background:var(--bg2);padding:1.5rem}
+.rl-node-title{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase;margin-bottom:0.75rem}
+.rl-node p{font-size:0.82rem;color:var(--text2);line-height:1.7}
+.rl-node code{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--text3);background:var(--bg3);padding:0.1rem 0.3rem;border-radius:2px}
+
+/* PRODUCT DETAIL */
+.product-hero{padding:10rem 2.5rem 4rem;max-width:1100px;margin:0 auto;border-bottom:1px solid var(--border)}
+.product-hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:800;letter-spacing:-0.03em;line-height:1.0;margin-bottom:1.5rem}
+.product-hero p{color:var(--text2);font-size:1.05rem;max-width:560px;line-height:1.8}
+.product-detail{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 360px;gap:4rem;padding:4rem 2.5rem}
+.detail-main h2{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:600;margin-bottom:1rem;margin-top:3rem}
 .detail-main h2:first-child{margin-top:0}
-.detail-main p{
-  color:var(--text2);font-size:0.95rem;line-height:1.9;
-  margin-bottom:1rem;
-}
-.detail-main ul{
-  list-style:none;margin-bottom:1.5rem;
-}
-.detail-main ul li{
-  color:var(--text2);font-size:0.9rem;line-height:1.7;
-  padding:0.4rem 0 0.4rem 1.5rem;
-  position:relative;
-  border-bottom:1px solid var(--border);
-}
-.detail-main ul li::before{
-  content:'→';
-  position:absolute;left:0;
-  color:var(--accent);font-size:0.75rem;
-}
-.detail-sidebar{}
-.sidebar-card{
-  border:1px solid var(--border);
-  background:var(--bg2);
-  padding:2rem;
-  margin-bottom:1.5rem;
-}
-.sidebar-card h4{
-  font-family:'DM Mono',monospace;
-  font-size:0.65rem;letter-spacing:0.12em;
-  color:var(--text3);text-transform:uppercase;
-  margin-bottom:1.25rem;
-}
-.spec-row{
-  display:flex;justify-content:space-between;
-  padding:0.6rem 0;
-  border-bottom:1px solid var(--border);
-  font-size:0.82rem;
-}
+.detail-main p{color:var(--text2);font-size:0.95rem;line-height:1.9;margin-bottom:1rem}
+.detail-main ul{list-style:none;margin-bottom:1.5rem}
+.detail-main ul li{color:var(--text2);font-size:0.9rem;line-height:1.7;padding:0.4rem 0 0.4rem 1.5rem;position:relative;border-bottom:1px solid var(--border)}
+.detail-main ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:0.75rem}
+.sidebar-card{border:1px solid var(--border);background:var(--bg2);padding:2rem;margin-bottom:1.5rem}
+.sidebar-card h4{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--text3);text-transform:uppercase;margin-bottom:1.25rem}
+.spec-row{display:flex;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.82rem}
 .spec-row:last-child{border-bottom:none}
 .spec-key{color:var(--text3)}
 .spec-val{color:var(--text);font-family:'DM Mono',monospace;font-size:0.75rem}
 
-/* TERMINAL BLOCK */
-.terminal{
-  background:#050505;
-  border:1px solid var(--border);
-  border-radius:6px;
-  overflow:hidden;
-  margin:2rem 0;
-}
-.terminal-bar{
-  background:#111;
-  padding:0.6rem 1rem;
-  display:flex;align-items:center;gap:0.5rem;
-  border-bottom:1px solid var(--border);
-}
+.terminal{background:#050505;border:1px solid var(--border);border-radius:4px;overflow:hidden;margin:2rem 0}
+.terminal-bar{background:#0a0a0a;padding:0.6rem 1rem;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid var(--border)}
 .dot{width:10px;height:10px;border-radius:50%}
-.terminal-body{
-  padding:1.5rem;
-  font-family:'DM Mono',monospace;
-  font-size:0.75rem;
-  line-height:1.8;
-  color:#777;
-}
+.terminal-body{padding:1.5rem;font-family:'DM Mono',monospace;font-size:0.72rem;line-height:1.8;color:#666}
 .terminal-body .cmd{color:var(--accent)}
-.terminal-body .out{color:#555}
-.terminal-body .highlight{color:#f0f0f0}
+.terminal-body .out{color:#444}
+.terminal-body .highlight{color:#d0d0d0}
 
-/* CONTACT */
-.contact-wrap{
-  max-width:600px;margin:0 auto;
-  padding:8rem 2.5rem;
-  text-align:center;
-}
-.contact-wrap h2{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(2rem,5vw,3.5rem);
-  font-weight:800;letter-spacing:-0.03em;
-  margin-bottom:1.5rem;
-}
-.contact-wrap p{color:var(--text2);font-size:1rem;line-height:1.8;margin-bottom:2.5rem}
-.contact-email{
-  font-family:'DM Mono',monospace;
-  font-size:1rem;
-  color:var(--accent);
-  text-decoration:none;
-  border-bottom:1px solid var(--accent2);
-  padding-bottom:2px;
-}
+/* RESEARCH SECTION */
+.research-card{border:1px solid var(--border);background:var(--bg2);padding:2.5rem;margin-top:2rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start}
+.research-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:600;margin-bottom:0.75rem}
+.research-authors{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;color:var(--accent);margin-bottom:1rem}
+.research-abstract{font-size:0.85rem;color:var(--text2);line-height:1.8}
+.research-meta{text-align:right}
+.research-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--accent);border:1px solid var(--accent2);padding:0.3rem 0.75rem;margin-bottom:0.75rem}
+.research-date{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--text3)}
 
-/* FOOTER */
-footer{
-  border-top:1px solid var(--border);
-  padding:3rem 2.5rem;
-  max-width:1100px;margin:0 auto;
-  display:flex;justify-content:space-between;align-items:center;
-}
-.footer-logo{
-  font-family:'Syne',sans-serif;
-  font-weight:700;font-size:0.9rem;
-  letter-spacing:0.05em;
-  color:var(--text3);
-}
+/* ABOUT */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;margin-top:4rem}
+.about-text p{color:var(--text2);font-size:0.95rem;line-height:1.9;margin-bottom:1.5rem}
+.about-text p strong{color:var(--text);font-weight:500}
+.founder-card{border:1px solid var(--border);padding:2rem;background:var(--bg2);margin-bottom:1.5rem}
+.founder-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:0.25rem}
+.founder-role{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem}
+.founder-bio{color:var(--text2);font-size:0.85rem;line-height:1.7}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:0.85rem 1.5rem;border-bottom:1px solid var(--border);font-size:0.85rem;background:var(--bg2)}
+.info-row:last-child{border-bottom:none}
+.info-label{color:var(--text3);font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.08em}
+.info-val{color:var(--text)}
+.credential-bar{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.credential{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;color:var(--text3);border:1px solid var(--border);padding:0.3rem 0.75rem;border-radius:2px}
+
+footer{border-top:1px solid var(--border);padding:3rem 2.5rem;max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:0.05em;color:var(--text3)}
 .footer-logo span{color:var(--accent)}
-.footer-right{
-  font-family:'DM Mono',monospace;
-  font-size:0.65rem;letter-spacing:0.08em;
-  color:var(--text3);
-}
+.footer-right{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;color:var(--text3)}
 
-/* ANIMATIONS */
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:translateY(0)}
-}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .fade-up{animation:fadeUp 0.6s ease forwards}
 .fade-up-1{animation-delay:0.1s;opacity:0}
 .fade-up-2{animation-delay:0.2s;opacity:0}
 .fade-up-3{animation-delay:0.35s;opacity:0}
 .fade-up-4{animation-delay:0.5s;opacity:0}
 
-/* CURSOR DOT */
-.cursor{
-  width:6px;height:6px;
-  background:var(--accent);
-  border-radius:50%;
-  position:fixed;
-  pointer-events:none;
-  z-index:9999;
-  transition:transform 0.1s;
-  mix-blend-mode:normal;
-  opacity:0.7;
-}
-
 @media(max-width:768px){
   nav{padding:1rem 1.5rem}
-  .hero{padding:7rem 1.5rem 3rem}
+  .hero{padding:6rem 1.5rem 3rem}
   .hero h1{font-size:2.5rem}
   .stats-bar{flex-direction:column}
   .stat-item{border-right:none;border-bottom:1px solid var(--border)}
   .stat-item:last-child{border-bottom:none}
-  .products-grid{grid-template-columns:1fr}
-  .tech-grid{grid-template-columns:1fr}
+  .products-grid,.tech-grid{grid-template-columns:1fr}
   .about-split{grid-template-columns:1fr}
   .product-detail{grid-template-columns:1fr}
   .section-wrap{padding:4rem 1.5rem}
+  .evo-grid{grid-template-columns:1fr 1fr}
+  .rl-flow{grid-template-columns:1fr}
+  .research-card{grid-template-columns:1fr}
   footer{flex-direction:column;gap:1rem;text-align:center}
   .nav-links{gap:1rem}
+  .signal-output{display:none}
 }
 </style>
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-
 <nav id="navbar">
   <a href="#" class="nav-logo" onclick="showPage('home')">MERKAVIAN<span>.</span></a>
   <div class="nav-links">
-    <a href="#" onclick="showPage('home')">Home</a>
-    <a href="#" onclick="showPage('polchain')">PoLChain</a>
-    <a href="#" onclick="showPage('trading')">Trading Bot</a>
-    <a href="#" onclick="showPage('about')">About</a>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('polchain')">PoLChain</a>
+    <a onclick="showPage('trading')">Trading Bot</a>
+    <a onclick="showPage('about')">About</a>
     <a href="mailto:jackson@merkavian.com" class="btn-nav">Contact →</a>
   </div>
 </nav>
 
-<!-- HOME PAGE -->
+<!-- ═══ HOME ═══ -->
 <section id="page-home" class="active">
   <div class="hero">
     <div class="hero-grid"></div>
-    <div class="hero-eyebrow fade-up fade-up-1">AI Infrastructure</div>
-    <h1 class="fade-up fade-up-2">
-      Neural<br>
-      Intelligence<br>
-      <em>On-Chain</em>
-    </h1>
-    <p class="hero-sub fade-up fade-up-3">
-      Merkavian builds cryptographically verified AI infrastructure. We make neural network training trustless through zero-knowledge proofs and decentralized federated learning.
-    </p>
+    <div class="hero-eyebrow fade-up fade-up-1">Berkeley, CA · Founded 2026</div>
+    <h1 class="fade-up fade-up-2">Neural<br>Intelligence<br><em>On-Chain</em></h1>
+    <p class="hero-sub fade-up fade-up-3">Merkavian builds cryptographically verified AI infrastructure. We make neural network training trustless through zero-knowledge proofs and decentralized federated learning.</p>
     <div class="hero-actions fade-up fade-up-4">
       <a href="#" class="btn-primary" onclick="showPage('polchain')">View PoLChain</a>
-      <a href="#" class="btn-secondary" onclick="showPage('about')">About Merkavian</a>
+      <a href="#" class="btn-secondary" onclick="showPage('about')">About</a>
     </div>
   </div>
 
   <div class="stats-bar">
     <div class="stat-item">
-      <span class="stat-num"><span>ZK</span>-Verified</span>
-      <span class="stat-label">Gradient Proofs</span>
+      <span class="stat-num">ZK<span>+</span>FL</span>
+      <span class="stat-label">Proof-of-Learning Protocol</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">4<span>+</span></span>
-      <span class="stat-label">Active Miners</span>
+      <span class="stat-num">5.4<span>M</span></span>
+      <span class="stat-label">Candles Analyzed</span>
     </div>
     <div class="stat-item">
       <span class="stat-num">Base<span>.</span></span>
       <span class="stat-label">Sepolia Deployed</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">54<span>%</span></span>
-      <span class="stat-label">Live Trading Win Rate</span>
+      <span class="stat-num">50<span>+</span></span>
+      <span class="stat-label">Parallel Experiments</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">7<span>×</span></span>
+      <span class="stat-label">Signal Layers</span>
     </div>
   </div>
 
@@ -610,29 +262,24 @@ footer{
     <div class="section-tag">Products</div>
     <h2 class="section-h2">What we build</h2>
     <p class="section-sub">Two systems at the frontier of AI and decentralized infrastructure.</p>
-
     <div class="products-grid">
       <div class="product-card" onclick="showPage('polchain')">
-        <div class="product-tag">Research Protocol</div>
+        <div class="product-tag">Research Protocol · UC Berkeley 2026</div>
         <h3>PoLChain</h3>
-        <p>A proof-of-learning blockchain protocol that uses zero-knowledge proofs to verify gradient updates from distributed miners — making AI model training cryptographically trustless.</p>
+        <p>A proof-of-learning blockchain protocol that uses zero-knowledge proofs to verify gradient updates from distributed miners — making AI model training cryptographically trustless without a central aggregator.</p>
         <div class="product-tags">
-          <span class="tag">ZK Proofs</span>
-          <span class="tag">Federated Learning</span>
-          <span class="tag">Base Sepolia</span>
-          <span class="tag">EZKL</span>
+          <span class="tag">Halo2 / EZKL</span><span class="tag">Federated Learning</span>
+          <span class="tag">Base Sepolia</span><span class="tag">$POL Token</span>
         </div>
         <a href="#" class="product-link" onclick="showPage('polchain')">Explore protocol →</a>
       </div>
       <div class="product-card" onclick="showPage('trading')">
-        <div class="product-tag">Live System</div>
+        <div class="product-tag">Live System · Running 24/7</div>
         <h3>Autonomous Trading</h3>
-        <p>A self-evolving algorithmic trading system with multi-timeframe signal analysis, reinforcement learning, and an evolutionary engine that continuously generates and validates new strategies.</p>
+        <p>A self-evolving algorithmic trading system with a 7-layer signal stack, reinforcement learning loop, and evolutionary engine running 50 parallel experiments simultaneously across 15 crypto pairs.</p>
         <div class="product-tags">
-          <span class="tag">Reinforcement Learning</span>
-          <span class="tag">Signal Stack</span>
-          <span class="tag">Evolution Engine</span>
-          <span class="tag">Kraken</span>
+          <span class="tag">Reinforcement Learning</span><span class="tag">Evolution Engine</span>
+          <span class="tag">Kraken API</span><span class="tag">Oracle Cloud</span>
         </div>
         <a href="#" class="product-link" onclick="showPage('trading')">View system →</a>
       </div>
@@ -642,37 +289,36 @@ footer{
   <div class="section-wrap" style="padding-top:0">
     <div class="section-tag">Technology</div>
     <h2 class="section-h2">Core infrastructure</h2>
-
     <div class="tech-grid">
       <div class="tech-item">
         <div class="tech-icon">∅</div>
         <h4>Zero-Knowledge Proofs</h4>
-        <p>Cryptographic verification of neural network computations without revealing training data or model weights. Built on Halo2 circuits via EZKL.</p>
+        <p>Halo2 circuits generated via EZKL verify ML training computations on-chain without revealing model weights or training data. Pixels and logits public; parameters private.</p>
       </div>
       <div class="tech-item">
         <div class="tech-icon">⊕</div>
         <h4>Federated Learning</h4>
-        <p>Distributed model training across independent miners using Federated Averaging. No raw data sharing required — privacy preserved by design.</p>
+        <p>Four miners train on independent MNIST shards with distinct augmentation strategies. Quality-gated FedAvg merges gradients — 50/50 if challenger beats global, 80/20 otherwise.</p>
       </div>
       <div class="tech-item">
         <div class="tech-icon">◈</div>
         <h4>On-Chain Verification</h4>
-        <p>Smart contracts deployed on Base Sepolia handle task posting, gradient submission, ZK proof verification, and token reward distribution.</p>
+        <p>TaskManager, POLToken, and EZKL-generated Halo2Verifier deployed on Base Sepolia. Every gradient submission, block finalization, and reward is a verified on-chain transaction.</p>
       </div>
       <div class="tech-item">
         <div class="tech-icon">⟳</div>
         <h4>Evolutionary Strategies</h4>
-        <p>50+ parallel strategy experiments with automated evaluation, promotion, and mutation — continuously searching for better trading approaches.</p>
+        <p>50 parallel sandbox experiments with 8 mutation types. Evaluator runs 3-gate validation every 6h. Graduates enter 24h A/B test against champion before promotion.</p>
       </div>
       <div class="tech-item">
         <div class="tech-icon">≋</div>
         <h4>Multi-Signal Stack</h4>
-        <p>MTF trend confirmation, VWAP bands, funding rate analysis, support/resistance detection, and pattern recognition — all validated against 5.4M candles.</p>
+        <p>7 independent signal layers: base rules, MTF alignment, VWAP 2σ bands, funding rate, candlestick patterns, volume profile, geometric aggregation with learned weights.</p>
       </div>
       <div class="tech-item">
         <div class="tech-icon">⊛</div>
-        <h4>Adaptive Sizing</h4>
-        <p>Kelly Criterion position sizing with six dynamic multipliers including confidence, volatility, pair quality, and consecutive performance tracking.</p>
+        <h4>Safe Learning Pipeline</h4>
+        <p>4-gate validation before any signal weight push: 50+ live trades required, ≤30% change magnitude, &lt;14 days old, RSI threshold match. Human review step before every Oracle push.</p>
       </div>
     </div>
   </div>
@@ -681,151 +327,354 @@ footer{
     <div class="section-wrap" style="text-align:center">
       <div class="section-tag" style="justify-content:center">Get in touch</div>
       <h2 class="section-h2">Building at the frontier</h2>
-      <p class="section-sub" style="margin:0 auto 2.5rem">Interested in our research or technology? We'd like to hear from you.</p>
+      <p class="section-sub" style="margin:0 auto 2.5rem">UC Berkeley research at the intersection of zero-knowledge cryptography and machine learning.</p>
       <a href="mailto:jackson@merkavian.com" class="btn-primary">jackson@merkavian.com</a>
     </div>
   </div>
 </section>
 
-<!-- POLCHAIN PAGE -->
+<!-- ═══ POLCHAIN ═══ -->
 <section id="page-polchain">
   <div class="product-hero">
-    <div class="section-tag">Research Protocol · 2026</div>
+    <div class="section-tag">Research Protocol · UC Berkeley · April 2026</div>
     <h1>PoLChain</h1>
     <p>A proof-of-learning protocol demonstrating that AI model training can be made cryptographically verifiable on a live blockchain — without a trusted aggregator.</p>
   </div>
 
   <div class="product-detail">
     <div class="detail-main">
+
       <h2>The Problem</h2>
       <p>Leading AI companies face a fundamental economic crisis. In 2024, OpenAI spent $3B on model training against $3.7B in revenue. Anthropic spent $1.5B against $2.55B. Profitability under centralized training economics is nearly impossible.</p>
-      <p>Blockchain technology offers a different model — AI developers could issue tokens tied to model development, allowing funding to come directly from the market rather than burning capital. Miners earn tokens by contributing verified gradient updates. Token holders benefit as the model improves.</p>
-      <p>The critical unsolved problem: without a trusted aggregator, how do you verify that miners actually trained on real data and achieved the score they claimed?</p>
+      <p>Blockchain enables a different model: AI developers issue tokens tied to model development, letting funding come from the market rather than burning capital. Miners earn tokens by contributing verified gradient updates. The critical unsolved problem — without a trusted aggregator, how do you verify miners actually trained on real data?</p>
 
       <h2>The Solution</h2>
-      <p>Zero-knowledge proofs make fraud cryptographically impossible. Each gradient submission is paired with a ZK proof that confirms training occurred correctly — without revealing any training data or model weights.</p>
-      <p>PoLChain demonstrates this system end-to-end on a live blockchain. Four automated miners compete each block, submitting gradients alongside Halo2 ZK proofs generated via EZKL. The best verified gradient wins $POL tokens.</p>
+      <p>Zero-knowledge proofs make gradient fraud cryptographically impossible. Each submission is paired with a Halo2 ZK proof confirming training occurred correctly — without revealing training data or model weights. <em>Pixels and logits are public. Parameters stay private.</em></p>
 
       <div class="terminal">
         <div class="terminal-bar">
           <div class="dot" style="background:#ff5f56"></div>
           <div class="dot" style="background:#ffbd2e"></div>
           <div class="dot" style="background:#27c93f"></div>
-          <span style="font-family:'DM Mono',monospace;font-size:0.65rem;color:#555;margin-left:0.5rem">polchain — block lifecycle</span>
+          <span style="font-family:'DM Mono',monospace;font-size:0.65rem;color:#444;margin-left:0.5rem">polchain — block #1,204</span>
         </div>
         <div class="terminal-body">
-          <div><span class="cmd">→</span> <span class="highlight">Block #1,204 opened</span> · task posted to TaskManager.sol</div>
-          <div class="out">   Miners have 30s to submit gradient + ZK proof</div>
+          <div><span class="cmd">→</span> TaskManager.postTask() · <span class="highlight">100 POL escrowed</span> · deadline T+60s</div>
+          <div class="out">   4 miners: Alpha(shard0) Beta(shard1) Gamma(shard2) Delta(shard3)</div>
           <br>
-          <div><span class="cmd">→</span> Alpha submits: <span class="highlight">accuracy=94.2%</span> · proof verified ✓</div>
-          <div><span class="cmd">→</span> Beta submits: <span class="highlight">accuracy=93.8%</span> · proof verified ✓</div>
-          <div><span class="cmd">→</span> Gamma submits: <span class="highlight">accuracy=91.1%</span> · proof verified ✓</div>
-          <div><span class="cmd">→</span> Delta submits: <span class="highlight">accuracy=94.7%</span> · proof verified ✓</div>
+          <div><span class="cmd">→</span> autoMiner POST /prove/async · Flask EZKL pipeline starts</div>
+          <div class="out">   gen_witness → prove → hex_proof + instances[]</div>
           <br>
-          <div><span class="cmd">→</span> Block finalized · Winner: <span class="highlight">Delta</span></div>
-          <div class="out">   FedAvg applied · global model updated · 100 $POL rewarded</div>
-          <div class="out">   New global accuracy: 95.1% (+0.4%)</div>
+          <div><span class="cmd">→</span> Delta.submitWithProof(gradHash, 94.7, proofBytes, instances)</div>
+          <div class="out">   Halo2Verifier.verifyProof() → true · ZKWorkSubmitted event</div>
+          <br>
+          <div><span class="cmd">→</span> finalizeTask() · Winner: <span class="highlight">Delta</span> · 100 $POL transferred</div>
+          <div class="out">   spawn aggregate.py --task_id 1204 --winner_score 94.7</div>
+          <div class="out">   FedAvg 50/50 (shard_acc &gt; global_acc) → global_model.pth updated</div>
         </div>
       </div>
 
-      <h2>Architecture</h2>
-      <p>Five components work together in each block cycle:</p>
+      <h2>System Architecture</h2>
+      <p>Three layers interact in every 60-second block cycle:</p>
+
+      <div class="arch-wrap">
+        <div class="arch-layer layer-ml">
+          <div class="arch-layer-label">◈ ML / ZK Layer</div>
+          <div class="arch-nodes">
+            <div class="arch-node node-ml">
+              <div class="node-name">Flask Prove Server</div>
+              <div class="node-desc">:5001 · /train · /prove/async · /prove/status · gen_witness → ezkl.prove → proof.json</div>
+            </div>
+            <div class="arch-node node-ml">
+              <div class="node-name">MNISTNet (model.py)</div>
+              <div class="node-desc">784→128→64→10 MLP · 4 shards × 10k · focus-digit oversampling · augmentation per shard</div>
+            </div>
+            <div class="arch-node node-ml">
+              <div class="node-name">aggregate.py</div>
+              <div class="node-desc">FedAvg post-finalize · 50/50 or 80/20 merge · writes global_model.pth + accuracy_log.json</div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-connector">↑↓ POST /train · /prove/async · spawn aggregate.py · model.pth reads</div>
+        <div class="arch-layer layer-offchain">
+          <div class="arch-layer-label">◈ Off-Chain Node Services</div>
+          <div class="arch-nodes">
+            <div class="arch-node node-offchain">
+              <div class="node-name">Admin Server</div>
+              <div class="node-desc">Express :3001 · spawns miningLoop + autoMiner + Flask · SSE log fan-out at /logs</div>
+            </div>
+            <div class="arch-node node-offchain">
+              <div class="node-name">miningLoop.js</div>
+              <div class="node-desc">60s cadence · postTask → wait → finalizeTask → spawn aggregate.py · reads mode.json</div>
+            </div>
+            <div class="arch-node node-offchain">
+              <div class="node-name">autoMiner.js</div>
+              <div class="node-desc">Alpha/Beta/Gamma/Delta · one-block-delayed ZK · submitWithProof while next proof generates</div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-connector">↑↓ submitWithProof · finalizeTask · transferFrom · verifyProof · POL reward</div>
+        <div class="arch-layer layer-chain">
+          <div class="arch-layer-label">◈ Base Sepolia L2 (chainId 84532)</div>
+          <div class="arch-nodes">
+            <div class="arch-node node-chain">
+              <div class="node-name">POLToken.sol</div>
+              <div class="node-desc">ERC-20 · 1,000,000 supply · escrow via transferFrom · reward via transfer</div>
+            </div>
+            <div class="arch-node node-chain">
+              <div class="node-name">TaskManager.sol</div>
+              <div class="node-desc">Core protocol · postTask · submitWork · submitWithProof · finalizeTask · calls Verifier</div>
+            </div>
+            <div class="arch-node node-chain">
+              <div class="node-name">Halo2Verifier.sol</div>
+              <div class="node-desc">EZKL-generated · verifyProof(bytes, uint256[]) → bool · pairing + polynomial checks in EVM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2>ZK Proof Pipeline</h2>
+      <p>Converting floating-point ML training into on-chain verifiable cryptography requires a precise pipeline. EZKL quantizes the neural network's operations into integer arithmetic over a finite field — enabling ZK verification while preserving computational integrity.</p>
       <ul>
-        <li>Smart contract layer on Base Sepolia (POLToken, TaskManager, Verifier)</li>
-        <li>Four automated miners each training on independent MNIST data shards</li>
-        <li>Flask proving server generating Halo2 ZK proofs via EZKL</li>
-        <li>Quality-gated Federated Averaging — updates only applied if validation accuracy improves</li>
-        <li>Focus-digit system — miners oversample the model's current weakest digits each block</li>
+        <li>MNISTNet exported to ONNX (opset 11) with dummy input shape [1, 784]</li>
+        <li>ezkl.gen_settings() — public/public/private visibility model; pixels and logits on-chain, weights secret</li>
+        <li>ezkl.calibrate_settings() — adjusts quantization scales for resources target</li>
+        <li>ezkl.compile_circuit() → network.compiled (arithmetic circuit over finite field)</li>
+        <li>ezkl.get_srs() → kzg.srs (KZG structured reference string, one-time download)</li>
+        <li>ezkl.setup() → pk.key + vk.key (Halo2 proving and verifying keys)</li>
+        <li>ezkl.create_evm_verifier() → Verifier.sol → deployed to Base Sepolia</li>
+        <li>Per block: gen_witness → prove → hex_proof + instances → submitWithProof → Halo2Verifier on-chain</li>
       </ul>
 
-      <h2>Technical Contribution</h2>
-      <p>The central contribution is applying ZK proofs to neural network gradient verification. This requires converting floating-point ML operations into integer arithmetic over a finite field — what we call the gradient-gap problem. For simpler models like MNIST, the quantization error is small enough to be inconsequential. Solving gradient-gap at scale is the prerequisite for applying this to production models.</p>
+      <h2>The Gradient-Gap Problem</h2>
+      <p>The central research contribution and limitation: EZKL's quantization converts floating-point operations to integer arithmetic over a finite field. This creates a small discrepancy between what the ZK circuit proves and what the neural network actually computed. For MNISTNet this error is inconsequential — the model still converges correctly. For larger production models, this quantization error compounds across layers and could meaningfully degrade proof validity. <em>Solving the gradient-gap problem is the prerequisite for applying PoLChain to frontier models.</em></p>
+
+      <div class="research-card">
+        <div>
+          <div class="research-title">Applied Proof-of-Learning: ZK-Verified Federated Learning on a Live Blockchain</div>
+          <div class="research-authors">Jackson Geiger · UC Berkeley · April 2026</div>
+          <div class="research-abstract">Training AI models at scale requires substantial capital. We propose that blockchain-based federated learning with gradient verification enables a new economic model — one in which AI developers issue tokens that enable decentralized markets to fund model training. PoLChain demonstrates a Proof-of-Learning protocol on a live blockchain, where miners compete to submit gradients verified by Halo2 ZK proofs generated via EZKL.</div>
+        </div>
+        <div class="research-meta">
+          <div class="research-badge">PREPRINT</div><br>
+          <div class="research-date">April 2026</div>
+        </div>
+      </div>
+
     </div>
 
-    <div class="detail-sidebar">
+    <div>
       <div class="sidebar-card">
         <h4>Protocol Specs</h4>
         <div class="spec-row"><span class="spec-key">Network</span><span class="spec-val">Base Sepolia</span></div>
-        <div class="spec-row"><span class="spec-key">Block window</span><span class="spec-val">30 seconds</span></div>
+        <div class="spec-row"><span class="spec-key">Block window</span><span class="spec-val">60s (30s basic)</span></div>
         <div class="spec-row"><span class="spec-key">Miners</span><span class="spec-val">4 automated</span></div>
         <div class="spec-row"><span class="spec-key">ZK system</span><span class="spec-val">Halo2 / EZKL</span></div>
         <div class="spec-row"><span class="spec-key">Model</span><span class="spec-val">MNISTNet</span></div>
         <div class="spec-row"><span class="spec-key">Parameters</span><span class="spec-val">109,386</span></div>
         <div class="spec-row"><span class="spec-key">Token</span><span class="spec-val">$POL (ERC-20)</span></div>
         <div class="spec-row"><span class="spec-key">Supply</span><span class="spec-val">1,000,000</span></div>
+        <div class="spec-row"><span class="spec-key">Reward/block</span><span class="spec-val">100 POL</span></div>
       </div>
       <div class="sidebar-card">
         <h4>Smart Contracts</h4>
         <div class="spec-row"><span class="spec-key">POLToken</span><span class="spec-val">ERC-20</span></div>
         <div class="spec-row"><span class="spec-key">TaskManager</span><span class="spec-val">Core protocol</span></div>
-        <div class="spec-row"><span class="spec-key">Verifier</span><span class="spec-val">Halo2 auto-gen</span></div>
+        <div class="spec-row"><span class="spec-key">Halo2Verifier</span><span class="spec-val">EZKL auto-gen</span></div>
+        <div class="spec-row"><span class="spec-key">MockVerifier</span><span class="spec-val">Dev mode</span></div>
       </div>
       <div class="sidebar-card">
-        <h4>Research</h4>
-        <div style="padding:0.5rem 0">
-          <p style="font-size:0.8rem;color:var(--text2);line-height:1.7">Published April 2026 as part of undergraduate research at UC Berkeley.</p>
-        </div>
+        <h4>ZK Artifacts</h4>
+        <div class="spec-row"><span class="spec-key">model.onnx</span><span class="spec-val">opset 11</span></div>
+        <div class="spec-row"><span class="spec-key">network.compiled</span><span class="spec-val">Halo2 circuit</span></div>
+        <div class="spec-row"><span class="spec-key">kzg.srs</span><span class="spec-val">KZG setup</span></div>
+        <div class="spec-row"><span class="spec-key">pk.key / vk.key</span><span class="spec-val">Prove/verify</span></div>
+      </div>
+      <div class="sidebar-card">
+        <h4>Tech Stack</h4>
+        <div class="spec-row"><span class="spec-key">Chain</span><span class="spec-val">Base Sepolia</span></div>
+        <div class="spec-row"><span class="spec-key">Contracts</span><span class="spec-val">Hardhat 2</span></div>
+        <div class="spec-row"><span class="spec-key">Node client</span><span class="spec-val">ethers v6</span></div>
+        <div class="spec-row"><span class="spec-key">ML</span><span class="spec-val">PyTorch + ONNX</span></div>
+        <div class="spec-row"><span class="spec-key">ZK proving</span><span class="spec-val">EZKL (Python)</span></div>
+        <div class="spec-row"><span class="spec-key">Frontend</span><span class="spec-val">Vite + React</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TRADING BOT PAGE -->
+<!-- ═══ TRADING BOT ═══ -->
 <section id="page-trading">
   <div class="product-hero">
-    <div class="section-tag">Live System · Running 24/7</div>
+    <div class="section-tag">Live System · Oracle Cloud · Running 24/7</div>
     <h1>Autonomous<br>Trading</h1>
-    <p>A self-evolving algorithmic trading system that uses multi-signal analysis, reinforcement learning, and an evolutionary engine to continuously improve its own strategies.</p>
+    <p>A self-evolving algorithmic trading system with a 7-layer signal stack, closed reinforcement learning loop, and evolutionary engine running 50 parallel strategy experiments simultaneously.</p>
   </div>
 
   <div class="product-detail">
     <div class="detail-main">
-      <h2>System Overview</h2>
-      <p>The system runs continuously on a dedicated server, monitoring 15 cryptocurrency pairs across Kraken. It evaluates every potential trade through a seven-layer signal stack before execution, and runs 50 parallel experimental strategies simultaneously — killing underperformers and promoting winners.</p>
-      <p>The architecture is designed around one principle: no human intervention required. The bot learns from every trade, adapts its parameters automatically, and improves its own signal weights based on historical performance.</p>
 
-      <h2>Signal Stack</h2>
-      <p>Every trade consideration passes through seven independent signal layers before execution:</p>
-      <ul>
-        <li>Multi-timeframe trend confirmation — 5m, 15m, and 1h alignment required</li>
-        <li>VWAP standard deviation bands — entries preferred at 2σ below fair value</li>
-        <li>Funding rate analysis — avoids overcrowded positions via Binance perp data</li>
-        <li>Candlestick pattern recognition — 7 patterns including hammer, engulfing, doji</li>
-        <li>Support/resistance proximity — +2.2% win rate improvement validated on 5.4M candles</li>
-        <li>Supertrend filter — 30% confidence penalty in confirmed bear regimes</li>
-        <li>Order book imbalance — Kraken depth analysis on high-confidence signals only</li>
-      </ul>
+      <h2>Signal Architecture</h2>
+      <p>Every trade consideration passes through seven independent signal layers before execution. Each layer produces a modifier that is geometrically aggregated using learned weights from live trade forensics — reloaded every 100 cycles.</p>
 
-      <h2>Evolutionary Engine</h2>
-      <p>50 parallel sandbox experiments run at all times, each testing a mutation of the champion strategy. Every six hours the evaluator scores all experiments and kills underperformers. The experimenter then spawns new mutations weighted by lessons learned from historical training.</p>
-      <p>Historical training runs against 5.4M candles across 7 market regimes — bull, bear, sideways, high volatility, deep bear, crypto winter, and the last 30 days — to validate strategy robustness before promoting to champion.</p>
+      <div class="signal-stack">
+        <div class="signal-layer">
+          <div class="signal-num">L1</div>
+          <div class="signal-content">
+            <div class="signal-name">Base Rule Fire</div>
+            <div class="signal-detail">RSI &lt; 45 · MACD cross · Bollinger squeeze · EMA crossover · momentum_buy</div>
+          </div>
+          <div class="signal-output">base_conf [0.45–0.75]</div>
+        </div>
+        <div class="signal-arrow">↓</div>
+        <div class="signal-layer">
+          <div class="signal-num">L2</div>
+          <div class="signal-content">
+            <div class="signal-name">Multi-Timeframe Gate</div>
+            <div class="signal-detail">5m → resample 15m/1h · alignment check · HARD REJECT if BUY into 1h downtrend</div>
+          </div>
+          <div class="signal-output">modifier 1.2× or 0.7×</div>
+        </div>
+        <div class="signal-arrow">↓</div>
+        <div class="signal-layer">
+          <div class="signal-num">L3</div>
+          <div class="signal-content">
+            <div class="signal-name">VWAP Position + Pivot Levels</div>
+            <div class="signal-detail">2σ standard deviation bands · S1/S2/R1/R2 pivot proximity · dynamic TP targets resistance</div>
+          </div>
+          <div class="signal-output">modifier 0.85–1.15</div>
+        </div>
+        <div class="signal-arrow">↓</div>
+        <div class="signal-layer">
+          <div class="signal-num">L4</div>
+          <div class="signal-content">
+            <div class="signal-name">Funding Rate</div>
+            <div class="signal-detail">Binance perp BTC/ETH/SOL · every 2h · EXTREME_LONG avoids crowded longs</div>
+          </div>
+          <div class="signal-output">modifier 0.6–1.4</div>
+        </div>
+        <div class="signal-arrow">↓</div>
+        <div class="signal-layer">
+          <div class="signal-num">L5</div>
+          <div class="signal-content">
+            <div class="signal-name">Candlestick Pattern Modifier</div>
+            <div class="signal-detail">7 patterns: hammer, engulfing, doji, shooting star, morning star, dark cloud, harami</div>
+          </div>
+          <div class="signal-output">geometric mean ∈ [0.88–1.15]</div>
+        </div>
+        <div class="signal-arrow">↓</div>
+        <div class="signal-layer">
+          <div class="signal-num">L6</div>
+          <div class="signal-content">
+            <div class="signal-name">Volume Profile + ADX Bucket</div>
+            <div class="signal-detail">High/low volume hour-of-day · ADX 15-20 best bucket for mean reversion (+1.15×)</div>
+          </div>
+          <div class="signal-output">modifier 0.85–1.15</div>
+        </div>
+        <div class="signal-arrow">↓</div>
+        <div class="signal-layer">
+          <div class="signal-num">L7</div>
+          <div class="signal-content">
+            <div class="signal-name">Signal Aggregation</div>
+            <div class="signal-detail">final = base × geomean(modifier_i ^ weight_i) · weights from signal_weights.json (100-cycle reload)</div>
+          </div>
+          <div class="signal-output">final_conf [0.10–0.95]</div>
+        </div>
+        <div class="signal-arrow">↓ if conf &gt; 0.58</div>
+        <div class="signal-execute">
+          <div class="execute-label">EXECUTE</div>
+          <div class="execute-detail">CooldownManager (30m) → check_correlation_limits (4 max) → open_position() → calculate_dynamic_take_profit()</div>
+        </div>
+      </div>
+
+      <h2>Evolution Engine</h2>
+      <p>50 parallel sandbox experiments run at all times. The system continuously searches for better strategies through mutation, evaluation, and promotion — closing the loop from live trading back to strategy generation.</p>
+
+      <div class="evo-grid">
+        <div class="evo-node">
+          <div class="evo-icon">⊕</div>
+          <div class="evo-title">Experimenter</div>
+          <div class="evo-detail">8 mutation types · SHA-256 dedupe · refills every 6h</div>
+          <div class="evo-badge">every 6h</div>
+        </div>
+        <div class="evo-node">
+          <div class="evo-icon">⊞</div>
+          <div class="evo-title">Tier 3 Sandbox</div>
+          <div class="evo-detail">50 portfolios × $1k · 10 threads · hourly score recompute</div>
+          <div class="evo-badge">30s cycle</div>
+        </div>
+        <div class="evo-node">
+          <div class="evo-icon">◎</div>
+          <div class="evo-title">Evaluator</div>
+          <div class="evo-detail">3-gate: perf → backtest → regime diversity · kills or graduates</div>
+          <div class="evo-badge">every 6h +3h</div>
+        </div>
+        <div class="evo-node">
+          <div class="evo-icon">⟳</div>
+          <div class="evo-title">Evolution Engine</div>
+          <div class="evo-detail">24h A/B test · challenger vs champion · 1.15× threshold to promote</div>
+          <div class="evo-badge">24h A/B</div>
+        </div>
+        <div class="evo-node">
+          <div class="evo-icon">★</div>
+          <div class="evo-title">Champion</div>
+          <div class="evo-detail">Hot reload · generation tracked · history archived · forensics logged</div>
+          <div class="evo-badge">live trading</div>
+        </div>
+      </div>
+
+      <h2>Reinforcement Learning Loop</h2>
+      <p>Every closed trade feeds back into the system — adjusting signal weights, improving position sizing, and directing the next generation of experiments toward what's working in live conditions.</p>
+
+      <div class="rl-flow">
+        <div class="rl-node">
+          <div class="rl-node-title">Trade Close → Forensics</div>
+          <p>Every closed trade records 15+ signal fields: <code>mtf_alignment</code>, <code>vwap_position</code>, <code>funding_signal</code>, <code>near_support_at_entry</code>, <code>indicator_regime</code>, <code>hour_utc</code>, <code>signal_source</code>, <code>take_profit_type</code>, and more. Forensics capped at last 500 trades.</p>
+        </div>
+        <div class="rl-node">
+          <div class="rl-node-title">Self-Tuner → Signal Weights</div>
+          <p>Groups trades by signal field value, calculates win rate per group. Updates <code>signal_weights.json</code> after 20 live trades. Weights reload into <code>SignalAggregator</code> every 100 cycles via <code>_maybe_reload_weights()</code>. Effective modifier = 1 + (raw - 1) × weight.</p>
+        </div>
+        <div class="rl-node">
+          <div class="rl-node-title">Adaptive Position Sizer</div>
+          <p>6 multipliers combined: confidence (0.7–1.3×), volatility (ATR%), pair quality score, adaptive (from 20-trade streak window), global consecutive loss protection (0.6× after 5 losses), pair adaptation override. Persisted to <code>position_sizing_state.json</code>.</p>
+        </div>
+        <div class="rl-node">
+          <div class="rl-node-title">Experimenter ← Signal Performance</div>
+          <p>Self-tuner writes <code>signal_performance.json</code> tracking win rate by source (champion, support_bounce, supertrend_breakout, vwap_reversion). Experimenter reads this when computing spawn weights — templates with &gt;58% win rate get +35% spawn weight.</p>
+        </div>
+      </div>
+
+      <h2>Mac → Oracle Pipeline</h2>
+      <p>A safe learning pipeline validates all data before pushing to the live bot. Signal weight changes require 50+ live trades, ≤30% change magnitude, data &lt;14 days old, and RSI threshold matching the live champion.</p>
 
       <div class="terminal">
         <div class="terminal-bar">
           <div class="dot" style="background:#ff5f56"></div>
           <div class="dot" style="background:#ffbd2e"></div>
           <div class="dot" style="background:#27c93f"></div>
-          <span style="font-family:'DM Mono',monospace;font-size:0.65rem;color:#555;margin-left:0.5rem">oracle server — live cycle</span>
+          <span style="font-family:'DM Mono',monospace;font-size:0.65rem;color:#444;margin-left:0.5rem">learning_pipeline.py --review</span>
         </div>
         <div class="terminal-body">
-          <div><span class="cmd">→</span> Cycle #1,847 · <span class="highlight">2026-04-21 15:04:22 UTC</span></div>
-          <div class="out">   Regime: NEUTRAL · 15 pairs · 50 experiments</div>
+          <div><span class="cmd">→</span> Training complete: <span class="highlight">50 experiments · 7 periods · 100 Monte Carlo sims/exp</span></div>
+          <div class="out">   Fee model: 0.26% taker + 0.10% altcoin slippage applied to all results</div>
+          <div class="out">   Fingerprint cache: 12 duplicate mutations skipped instantly</div>
           <br>
-          <div><span class="cmd">→</span> BTC/USD RSI=38.4 · MTF=aligned · support=near</div>
-          <div class="out">   Confidence: Base=0.65 × MTF=1.20 × VWAP=1.15</div>
-          <div class="out">   → Final: 0.71 · above threshold · entering</div>
+          <div><span class="cmd">→</span> Regime scoring complete:</div>
+          <div class="out">   ROBUST: 2 · SOLID: 5 · TRENDING: 8 · REVERSION: 6 · KILL: 29</div>
           <br>
-          <div><span class="cmd">→</span> <span class="highlight">BUY BTC/USD</span> @ $75,651 · size=$820 (8.2%)</div>
-          <div class="out">   Stop: $74,521 · Target: R1 $76,890 (dynamic)</div>
-          <div class="out">   ATR: $892 · Sizing: conf=1.18x adapt=1.0x</div>
+          <div><span class="cmd">→</span> Pushing to Oracle:</div>
+          <div class="out">   ✅ 50 experiment classifications applied</div>
+          <div class="out">   ✅ 12 high-confidence lessons pushed</div>
+          <div class="out">   ✅ Oracle sync complete — evaluator will spawn new generation</div>
+          <br>
+          <div><span class="cmd">→</span> <span class="highlight">New experiment generation deploying · next cycle in 6h</span></div>
         </div>
       </div>
 
-      <h2>Reinforcement Learning Loop</h2>
-      <p>The system learns from every trade through a closed feedback loop. Trade forensics record 15+ signal fields per closed trade. The self-tuner analyzes effectiveness after 20 trades and adjusts signal weights. The experimenter reads signal performance and boosts mutations that match what's working in live conditions.</p>
     </div>
 
-    <div class="detail-sidebar">
+    <div>
       <div class="sidebar-card">
         <h4>System Specs</h4>
         <div class="spec-row"><span class="spec-key">Exchange</span><span class="spec-val">Kraken</span></div>
@@ -835,70 +684,72 @@ footer{
         <div class="spec-row"><span class="spec-key">Training data</span><span class="spec-val">5.4M candles</span></div>
         <div class="spec-row"><span class="spec-key">History</span><span class="spec-val">4 years</span></div>
         <div class="spec-row"><span class="spec-key">Server</span><span class="spec-val">Oracle Cloud</span></div>
-        <div class="spec-row"><span class="spec-key">Uptime</span><span class="spec-val">24/7</span></div>
+        <div class="spec-row"><span class="spec-key">RAM</span><span class="spec-val">~100MB RSS</span></div>
       </div>
       <div class="sidebar-card">
         <h4>Signal Stack</h4>
-        <div class="spec-row"><span class="spec-key">MTF analysis</span><span class="spec-val">✓ Active</span></div>
+        <div class="spec-row"><span class="spec-key">Base rules</span><span class="spec-val">✓ RSI 45</span></div>
+        <div class="spec-row"><span class="spec-key">MTF 5m/15m/1h</span><span class="spec-val">✓ Active</span></div>
         <div class="spec-row"><span class="spec-key">VWAP 2σ bands</span><span class="spec-val">✓ Active</span></div>
         <div class="spec-row"><span class="spec-key">Funding rate</span><span class="spec-val">✓ Active</span></div>
-        <div class="spec-row"><span class="spec-key">Support/Resist</span><span class="spec-val">✓ Active</span></div>
-        <div class="spec-row"><span class="spec-key">Supertrend</span><span class="spec-val">✓ Active</span></div>
+        <div class="spec-row"><span class="spec-key">Support/resist</span><span class="spec-val">✓ +2.2% WR</span></div>
+        <div class="spec-row"><span class="spec-key">Supertrend</span><span class="spec-val">✓ BEAR -30%</span></div>
         <div class="spec-row"><span class="spec-key">Order book</span><span class="spec-val">✓ Active</span></div>
       </div>
       <div class="sidebar-card">
         <h4>Risk Controls</h4>
-        <div class="spec-row"><span class="spec-key">Stop loss</span><span class="spec-val">Dynamic ATR</span></div>
+        <div class="spec-row"><span class="spec-key">Stop loss</span><span class="spec-val">1.5% fixed</span></div>
+        <div class="spec-row"><span class="spec-key">Take profit</span><span class="spec-val">Dynamic (R1/R2)</span></div>
         <div class="spec-row"><span class="spec-key">Max positions</span><span class="spec-val">4 correlated</span></div>
+        <div class="spec-row"><span class="spec-key">Per group</span><span class="spec-val">2 max</span></div>
         <div class="spec-row"><span class="spec-key">Cooldown</span><span class="spec-val">30min/pair</span></div>
         <div class="spec-row"><span class="spec-key">Daily limit</span><span class="spec-val">6 trades/pair</span></div>
+      </div>
+      <div class="sidebar-card">
+        <h4>Backtesting</h4>
+        <div class="spec-row"><span class="spec-key">Periods</span><span class="spec-val">7 regimes</span></div>
+        <div class="spec-row"><span class="spec-key">Monte Carlo</span><span class="spec-val">100 sims/exp</span></div>
+        <div class="spec-row"><span class="spec-key">Taker fee</span><span class="spec-val">0.26%</span></div>
+        <div class="spec-row"><span class="spec-key">BTC slippage</span><span class="spec-val">0.03%</span></div>
+        <div class="spec-row"><span class="spec-key">Altcoin slip</span><span class="spec-val">0.10%</span></div>
+        <div class="spec-row"><span class="spec-key">Walk-forward</span><span class="spec-val">75/25 split</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT PAGE -->
+<!-- ═══ ABOUT ═══ -->
 <section id="page-about">
   <div class="section-wrap" style="padding-top:10rem">
     <div class="section-tag">About</div>
     <h2 class="section-h2">Building trustless<br>AI infrastructure</h2>
-
     <div class="about-split">
       <div class="about-text">
-        <p>Merkavian was founded on the belief that the next breakthrough in AI economics is decentralization. The current model — where a handful of companies bear the entire cost of model training — is fundamentally unsustainable.</p>
-        <p><strong>We're building the infrastructure layer</strong> that makes distributed AI training cryptographically verifiable. Our research prototype, PoLChain, demonstrates that zero-knowledge proofs can solve the honesty problem in federated learning — making it possible for anyone to contribute compute and earn tokens without requiring a trusted central aggregator.</p>
-        <p>Alongside our research, we develop production systems at the frontier of applied AI — including an autonomous trading system with a self-evolving signal stack validated against 5.4 million historical candles across four years of market data.</p>
-        <p><strong>Merkavian is headquartered in Berkeley, California</strong>, and founded by a student researcher at UC Berkeley working at the intersection of cryptography, machine learning, and decentralized systems.</p>
+        <p>Merkavian was founded on the belief that the next breakthrough in AI economics is decentralization. The current model — where a handful of companies bear the entire cost of model training — is fundamentally unsustainable. OpenAI spent $3B training models in 2024. That's not a business, it's a subsidy.</p>
+        <p><strong>We're building the infrastructure layer</strong> that makes distributed AI training cryptographically verifiable. PoLChain demonstrates that zero-knowledge proofs can solve the honesty problem in federated learning — making it possible for anyone to contribute compute and earn tokens, without requiring a trusted central aggregator.</p>
+        <p>Our second system proves we can apply the same rigor to production AI applications. The autonomous trading bot runs 50 parallel strategy experiments simultaneously, continuously learning from live market data through a closed reinforcement learning loop. The same principles — trustless verification, decentralized execution, cryptographic guarantees — applied to real capital.</p>
+        <p><strong>Merkavian is based in Berkeley, California</strong>, founded by an undergraduate researcher at UC Berkeley working at the intersection of zero-knowledge cryptography, federated machine learning, and decentralized systems.</p>
+        <div class="credential-bar">
+          <span class="credential">UC Berkeley</span>
+          <span class="credential">ZK Cryptography</span>
+          <span class="credential">Federated Learning</span>
+          <span class="credential">Base Sepolia</span>
+          <span class="credential">EZKL / Halo2</span>
+        </div>
       </div>
-
-      <div class="about-sidebar">
+      <div>
         <div class="founder-card">
           <div class="founder-name">Jackson Geiger</div>
-          <div class="founder-role">Founder & Researcher</div>
-          <div class="founder-bio">UC Berkeley student researcher focused on the intersection of zero-knowledge cryptography, federated learning, and decentralized AI infrastructure. Author of the PoLChain proof-of-learning protocol.</div>
+          <div class="founder-role">Founder · Researcher</div>
+          <div class="founder-bio">UC Berkeley undergraduate researcher focused on the intersection of zero-knowledge cryptography, federated learning, and decentralized AI infrastructure. Author of the PoLChain proof-of-learning protocol. Building systems where cryptographic guarantees replace institutional trust.</div>
         </div>
-
-        <div style="border:1px solid var(--border);background:var(--bg2)">
-          <div class="info-row" style="padding:1rem 1.5rem">
-            <span class="info-label">Founded</span>
-            <span class="info-val">2026</span>
-          </div>
-          <div class="info-row" style="padding:0.75rem 1.5rem">
-            <span class="info-label">Location</span>
-            <span class="info-val">Berkeley, CA</span>
-          </div>
-          <div class="info-row" style="padding:0.75rem 1.5rem">
-            <span class="info-label">Stage</span>
-            <span class="info-val">Pre-seed / R&D</span>
-          </div>
-          <div class="info-row" style="padding:0.75rem 1.5rem">
-            <span class="info-label">Focus</span>
-            <span class="info-val">AI + Blockchain Infra</span>
-          </div>
-          <div class="info-row" style="padding:0.75rem 1.5rem">
-            <span class="info-label">Email</span>
-            <span class="info-val" style="color:var(--accent)">jackson@merkavian.com</span>
-          </div>
+        <div style="border:1px solid var(--border)">
+          <div class="info-row"><span class="info-label">Founded</span><span class="info-val">2026</span></div>
+          <div class="info-row"><span class="info-label">Location</span><span class="info-val">Berkeley, CA</span></div>
+          <div class="info-row"><span class="info-label">Stage</span><span class="info-val">Pre-seed / R&D</span></div>
+          <div class="info-row"><span class="info-label">Focus</span><span class="info-val">AI + Blockchain Infra</span></div>
+          <div class="info-row"><span class="info-label">Research</span><span class="info-val">UC Berkeley</span></div>
+          <div class="info-row"><span class="info-label">Email</span><span class="info-val" style="color:var(--accent)">jackson@merkavian.com</span></div>
         </div>
       </div>
     </div>
@@ -916,17 +767,10 @@ function showPage(name){
   document.getElementById('page-'+name).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-
 window.addEventListener('scroll',()=>{
   const nav=document.getElementById('navbar');
   if(window.scrollY>50)nav.classList.add('scrolled');
   else nav.classList.remove('scrolled');
-});
-
-const cursor=document.getElementById('cursor');
-document.addEventListener('mousemove',e=>{
-  cursor.style.left=(e.clientX-3)+'px';
-  cursor.style.top=(e.clientY-3)+'px';
 });
 </script>
 </body>
